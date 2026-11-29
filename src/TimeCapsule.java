@@ -1,15 +1,23 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.time.LocalDate;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
 
 public class TimeCapsule {
 
     public static void main(String[] args) {
 
+
         Scanner scanner = new Scanner(System.in);
         ArrayList<Capsule> capsules = new ArrayList<>();
+        loadCapsules(capsules);
 
         boolean running = true;
+
 
         while (running) {
             System.out.println("\n===== TIME CAPSULE =====");
@@ -50,6 +58,7 @@ public class TimeCapsule {
                     }
                 }
             } else if (choice == 3) {
+                saveCapsules(capsules);
                 running = false;
             } else {
                 System.out.println("Invalid choice.");
@@ -58,5 +67,40 @@ public class TimeCapsule {
 
         scanner.close();
         System.out.println("Goodbye!");
+    }
+
+    public static void saveCapsules(ArrayList<Capsule> capsules) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter("capsules.txt"))) {
+            for (Capsule capsule : capsules) {
+                writer.println(capsule.getTitle() + "|" + capsule.getMessage() + "|" + capsule.getUnlockDate());
+            }
+        } catch (IOException e) {
+            System.out.println("Error saving capsules.");
+        }
+    }
+
+    public static void loadCapsules(ArrayList<Capsule> capsules) {
+        try (BufferedReader reader = new BufferedReader(
+                new FileReader("capsules.txt"))) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\\|");
+
+                if (parts.length == 3) {
+                    String title = parts[0];
+                    String message = parts[1];
+                    LocalDate unlockDate = LocalDate.parse(parts[2]);
+
+                    Capsule capsule = new Capsule(title, message, unlockDate);
+                    capsules.add(capsule);
+                }
+            }
+
+        } catch (IOException e) {
+            System.out.println("error in loading capsules");
+        } catch (java.time.format.DateTimeParseException e) {
+            System.out.println("invalid date.");
+        }
     }
 }
