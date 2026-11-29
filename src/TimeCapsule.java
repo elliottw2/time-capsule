@@ -15,7 +15,7 @@ public class TimeCapsule {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Capsule> capsules = new ArrayList<>();
         loadCapsules(capsules);
-
+        notifyUnlockedCapsules(capsules);
         boolean running = true;
 
 
@@ -103,4 +103,13 @@ public class TimeCapsule {
             System.out.println("invalid date.");
         }
     }
+
+    public static void notifyUnlockedCapsules(ArrayList<Capsule> capsules) {
+    for (Capsule capsule : capsules) {
+        if (capsule.isUnlocked()) {
+            System.out.println("\n===== YOUR TIME CAPSULE IS READY! =====");
+            System.out.println("You have a capsule to open: " + capsule.getTitle());
+        }
+    }
+}
 }
