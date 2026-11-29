@@ -9,6 +9,8 @@ When the program starts, it loads previously saved capsules from capsules.txt. T
 
 Each capsule has an unlock date. Before that date, the capsule remains locked and the program displays a countdown in years, months, and days. Once the unlock date arrives, the capsule is available to view. When the user exits, the program saves the capsules to the local text file.
 
+![Time Capsule System Diagram][docs/systemdiagram.png]
+
 # Tech Stack
 Programming Language: Java
 Java date/time Classes: LocalDate and Period 
