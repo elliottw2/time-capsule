@@ -1,5 +1,6 @@
 
 import java.time.LocalDate;
+import java.time.Period;
 
 public class Capsule {
 
@@ -40,7 +41,17 @@ public class Capsule {
         if (isUnlocked()) {
             return "Title: " + title + "\nMessage: " + message + "\nUnlocked!";
         } else {
-            return "Title: " + title + "\nUnlock date: " + unlockDate + "\nStatus: Locked";
+            Period remaining = getTimeRemaining();
+            return "Title: " + title + "\nUnlock date: " + unlockDate + "\nStatus: Locked" + "\nTime remaining: " + remaining.getYears() + " years, " + remaining.getMonths() + " months, " + remaining.getDays() + " days";
         }
     }
+
+    // Calculates how much time remains until the capsule unlocks
+    public Period getTimeRemaining() {
+    if (isUnlocked()) {
+        return Period.ZERO;
+    }
+
+    return Period.between(LocalDate.now(), unlockDate);
+}
 }
