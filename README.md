@@ -49,3 +49,15 @@ Title: Future Me
 Unlock date: 2026-12-25
 Status: Locked
 Time remaining: 0 years, 0 months, 26 days
+
+# Roadmap
+- [x] Set up project in VS Code
+- [x] Created Capsule class
+- [x] Implemented capsule locking
+- [x] Allow users to create capsules
+- [x] Allow users to view capsules
+- [x] Save capsules to a local file
+- [x] Notify users when a capsule is ready
+- [x] DIsplay a countdown for locked capsules using Period library
+
+#Demo
