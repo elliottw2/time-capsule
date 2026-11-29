@@ -20,14 +20,28 @@ public class Capsule {
         return title;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     // Returns the capsule message
     public String getMessage() {
         return message;
     }
 
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+
     // Returns the unlock date
     public LocalDate getUnlockDate() {
         return unlockDate;
+    }
+    
+    // Sets the unlock date
+    public void setUnlockDate(LocalDate unlockDate) {
+        this.unlockDate = unlockDate;
     }
 
     // Checks whether the capsule is ready to open

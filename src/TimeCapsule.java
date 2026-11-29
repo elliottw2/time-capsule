@@ -23,7 +23,8 @@ public class TimeCapsule {
             System.out.println("\n===== TIME CAPSULE =====");
             System.out.println("1. Create a capsule");
             System.out.println("2. View capsules");
-            System.out.println("3. Exit");
+            System.out.println("3. Edit a capsule");
+            System.out.println("4. Exit");
             System.out.print("Choose an option: ");
 
             int choice = scanner.nextInt();
@@ -58,6 +59,8 @@ public class TimeCapsule {
                     }
                 }
             } else if (choice == 3) {
+                editCapsule(scanner, capsules);
+            } else if (choice == 4) {
                 saveCapsules(capsules);
                 running = false;
             } else {
@@ -105,11 +108,58 @@ public class TimeCapsule {
     }
 
     public static void notifyUnlockedCapsules(ArrayList<Capsule> capsules) {
-    for (Capsule capsule : capsules) {
-        if (capsule.isUnlocked()) {
-            System.out.println("\n===== YOUR TIME CAPSULE IS READY! =====");
-            System.out.println("You have a capsule to open: " + capsule.getTitle());
+        for (Capsule capsule : capsules) {
+            if (capsule.isUnlocked()) {
+                System.out.println("\n===== YOUR TIME CAPSULE IS READY! =====");
+                System.out.println("You have a capsule to open: " + capsule.getTitle());
+            }
         }
     }
-}
+
+    public static void editCapsule(Scanner scanner, ArrayList<Capsule> capsules) {
+        if (capsules.isEmpty()) {
+            System.out.println("You have no capsules to edit.");
+            return;
+        }
+
+        System.out.println("Select a capsule to edit:");
+        for (int i = 0; i < capsules.size(); i++) {
+            System.out.println((i + 1) + ". " + capsules.get(i).getTitle());
+        }
+
+        int index = scanner.nextInt() - 1;
+        scanner.nextLine();
+
+        if (index < 0 || index >= capsules.size()) {
+            System.out.println("Invalid selection.");
+            return;
+        }
+
+        Capsule capsule = capsules.get(index);
+
+        System.out.print("Enter new title (leave blank to keep current): ");
+        String newTitle = scanner.nextLine();
+        if (!newTitle.isEmpty()) {
+            capsule.setTitle(newTitle);
+        }
+
+        System.out.print("Enter new message (leave blank to keep current): ");
+        String newMessage = scanner.nextLine();
+        if (!newMessage.isEmpty()) {
+            capsule.setMessage(newMessage);
+        }
+
+        System.out.print("Enter new unlock date (YYYY-MM-DD, leave blank to keep current): ");
+        String newDateInput = scanner.nextLine();
+        if (!newDateInput.isEmpty()) {
+            try {
+                LocalDate newUnlockDate = LocalDate.parse(newDateInput);
+                capsule.setUnlockDate(newUnlockDate);
+            } catch (Exception e) {
+                System.out.println("Invalid date. Please use YYYY-MM-DD format.");
+            }
+        }
+
+        System.out.println("Capsule updated successfully!");
+    }
 }
