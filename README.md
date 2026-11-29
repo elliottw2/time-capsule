@@ -58,6 +58,7 @@ Time remaining: 0 years, 0 months, 26 days
 - [x] Allow users to view capsules
 - [x] Save capsules to a local file
 - [x] Notify users when a capsule is ready
+- [x] Display a countdown for locked capsules using Period library
 - [x] DIsplay a countdown for locked capsules using Period library
-
+- [ ] Allow users to edit locked capsules before their unlock date
 #Demo
